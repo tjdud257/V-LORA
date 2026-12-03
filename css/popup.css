@@ -1,0 +1,324 @@
+/* =========================
+   VÉLORA EDITION POPUP
+========================= */
+
+.velora-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    background: rgba(35, 30, 26, 0.58);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.velora-popup.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.velora-popup__dialog {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1.08fr;
+    width: min(940px, 92vw);
+    max-height: min(690px, 88vh);
+    overflow: hidden;
+    background: var(--bg-color, #F4EFE7);
+    color: var(--text-color, #2B2623);
+    border: 1px solid var(--border-color, #C8B29F);
+    border-radius: 7px;
+    box-shadow: 0 24px 80px rgba(25, 20, 16, 0.22);
+    transform: translateY(24px) scale(0.985);
+    transition: transform 0.55s cubic-bezier(.2,.75,.25,1);
+}
+
+.velora-popup.is-open .velora-popup__dialog {
+    transform: translateY(0) scale(1);
+}
+
+.velora-popup__visual {
+    position: relative;
+    min-height: 560px;
+    overflow: hidden;
+    background: var(--surface-color, #D8C7B5);
+}
+
+.velora-popup__visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 65%, rgba(42, 32, 25, .14));
+    pointer-events: none;
+}
+
+.velora-popup__visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 560px;
+    object-fit: cover;
+    object-position: 52% center;
+    transform: scale(1.035);
+    transition: transform 1.1s ease;
+}
+
+.velora-popup.is-open .velora-popup__visual img {
+    transform: scale(1);
+}
+
+.velora-popup__content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    padding: 58px 52px 0;
+}
+
+.velora-popup__close {
+    position: absolute;
+    top: 22px;
+    right: 24px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text-color, #2B2623);
+    font-size: 29px;
+    font-weight: 200;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform .3s ease, opacity .3s ease;
+}
+
+.velora-popup__close:hover {
+    transform: rotate(90deg);
+    opacity: .6;
+}
+
+.velora-popup__eyebrow {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0 20px;
+    border-bottom: 1px solid var(--border-color, #C8B29F);
+    color: var(--text-color, #2B2623);
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+.velora-popup__main {
+    padding: 38px 0 34px;
+}
+
+.velora-popup__kicker {
+    margin-bottom: 14px;
+    color: var(--accent-color, #B89D8A);
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.velora-popup__title {
+    margin: 0 0 24px;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: clamp(43px, 5vw, 66px);
+    font-weight: 400;
+    line-height: .98;
+    letter-spacing: -1.8px;
+}
+
+.velora-popup__title em {
+    display: block;
+    font-weight: 400;
+}
+
+.velora-popup__rule {
+    display: block;
+    width: 42px;
+    height: 1px;
+    margin-bottom: 20px;
+    background: var(--accent-color, #B89D8A);
+}
+
+.velora-popup__copy {
+    margin: 0;
+    font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+    font-size: 15px;
+    line-height: 1.9;
+    letter-spacing: -.3px;
+}
+
+.velora-popup__copy span {
+    display: block;
+    color: var(--text-color, #2B2623);
+    opacity: .72;
+}
+
+.velora-popup__link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 54px;
+    margin-top: 38px;
+    padding: 12px 18px;
+    background: var(--accent-color, #B89D8A);
+    color: #fff;
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1.6px;
+    text-align: center;
+    transition: background .3s ease, letter-spacing .3s ease;
+}
+
+.velora-popup__link:hover {
+    background: var(--text-color, #2B2623);
+    letter-spacing: 2px;
+}
+
+.velora-popup__link span {
+    font-size: 17px;
+    line-height: 1;
+}
+
+.velora-popup__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-height: 66px;
+    margin: 0 -52px;
+    padding: 0 28px 0 52px;
+    border-top: 1px solid var(--border-color, #C8B29F);
+    font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+    font-size: 12px;
+}
+
+.velora-popup__today {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.velora-popup__today input {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: var(--accent-color, #B89D8A);
+    cursor: pointer;
+}
+
+.velora-popup__dismiss {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 0 10px 10px;
+    border: 0;
+    background: transparent;
+    color: var(--text-color, #2B2623);
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.velora-popup__dismiss span {
+    font-size: 18px;
+}
+
+@media (max-width: 760px) {
+    .velora-popup {
+        padding: 16px;
+    }
+
+    .velora-popup__dialog {
+        display: flex;
+        flex-direction: column;
+        width: min(460px, 100%);
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .velora-popup__visual,
+    .velora-popup__visual img {
+        min-height: 0;
+        height: clamp(190px, 34vh, 290px);
+    }
+
+    .velora-popup__visual img {
+        object-position: center 38%;
+    }
+
+    .velora-popup__content {
+        padding: 26px 25px 0;
+    }
+
+    .velora-popup__close {
+        top: 14px;
+        right: 15px;
+        z-index: 2;
+        background: rgba(244, 239, 231, .72);
+        border-radius: 50%;
+    }
+
+    .velora-popup__eyebrow {
+        padding: 3px 0 13px;
+        font-size: 9px;
+    }
+
+    .velora-popup__main {
+        padding: 22px 0 25px;
+    }
+
+    .velora-popup__title {
+        font-size: clamp(42px, 11vw, 54px);
+        margin-bottom: 18px;
+    }
+
+    .velora-popup__copy {
+        font-size: 13px;
+    }
+
+    .velora-popup__link {
+        min-height: 48px;
+        margin-top: 24px;
+        font-size: 10px;
+    }
+
+    .velora-popup__bottom {
+        min-height: 58px;
+        margin: 0 -25px;
+        padding: 0 18px 0 25px;
+        font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .velora-popup,
+    .velora-popup__dialog,
+    .velora-popup__visual img,
+    .velora-popup__close,
+    .velora-popup__link {
+        transition: none;
+    }
+}
+
+body.popup-open {
+    overflow: hidden;
+}

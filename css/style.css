@@ -1,0 +1,943 @@
+@charset "utf-8";
+/* header */
+#header {position: relative; /* height: 80px; */}
+/* 기본 헤더 */
+.header {
+    position: fixed;
+    width: 100%;
+    padding: 25px 30px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    height: 80px;
+    box-sizing: border-box;
+    z-index: 10;
+}
+
+/* 스크롤 헤더 */
+.header.scroll {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 150px;
+    padding: 15px 30px;
+    display: block;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 90;
+    animation: headerDown 0.5s ease forwards;
+}
+
+/* 스크롤 헤더 등장 애니메이션 */
+@keyframes headerDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* 스크롤 상태에서 네비게이션 */
+.header.scroll .nav {
+    margin-top: 20px;
+    width: 100%;
+}
+.header.scroll .nav {
+    margin-top: 20px;
+    width: 100%;
+}
+.header .logo a {
+    display: block;
+    height: 60px;
+}
+.header .logo a img {
+    height: 100%;
+    object-fit: cover;
+}
+
+.header .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 65%;
+}
+.header .nav .manu > a {
+    display: inline-block;
+    padding: 0 15px;
+    font-family: 'Instrument Sans';
+    font-weight: 600;
+    font-size: 18px;
+}
+.header .hm {
+    position: relative;
+    width: 40px;
+    height: 20px;
+    cursor: pointer;
+    z-index: 200;
+}
+.header .hm > .br {
+    position: absolute;
+    top: 3px; left: 0;
+    width: 40px;
+    height: 2px;
+    background-color: #000;
+    transition:
+        top 0.4s ease,
+        transform 0.4s ease,
+        background-color 0.4s ease;
+}
+
+.header .hm > .br::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background-color: #000;
+
+    transition:
+        top 0.4s ease,
+        transform 0.4s ease,
+        background-color 0.4s ease;
+}
+#header > .page_manu {
+    display: block;
+    position: fixed;
+    top: 0; left: 0;
+    bottom: 0; right: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        opacity 0.5s ease,
+        visibility 0.5s ease;
+    overflow: hidden;
+}
+
+#header.on .header .hm > .br {
+    top: 9px;
+    transform: rotate(45deg);
+    background-color: #fff;
+}
+
+#header.on .header .hm > .br::before {
+    top: 0;
+    transform: rotate(-90deg);
+    background-color: #fff;
+}
+#header.on > .page_manu {
+    background-color: #F4EFE7;
+    background: url(../img/hManuImg.png) no-repeat;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+#header.on > .page_manu > .page_logo {
+    position: absolute;
+    bottom: 0;
+    display: block;
+    width: 100%;
+    height: 700px;
+    background: url(../img/VÉLORA_bg_tit.png) no-repeat;
+    background-size: cover;
+    z-index: -1;
+}
+
+#header.on  > .page_manu > .pageheader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+    padding: 20px 30px;
+    margin-bottom: 100px;
+}
+#header.on  > .page_manu > .pageheader > li.logo {
+    height: 60px;
+}
+#header.on  > .page_manu > .pageheader > li.logo img {
+    height: 100%;
+}
+#header.on  > .page_manu > .pageheader > li.close {
+    width: 40px;
+    height: 29px;
+    cursor: pointer;
+    margin-right: 5px;
+}
+#header.on  > .page_manu > .pageheader > li.close .br {
+    position: relative;
+}
+#header.on  > .page_manu > .pageheader > li.close .br::before, #header.on  > .page_manu > .pageheader > li.close .br::after {
+    content: "";
+    position: absolute;
+    top: 15px;
+    width: 40px;
+    height: 2px;
+    transform: rotate(-50deg);
+    background-color: #fff;
+}
+#header.on  > .page_manu > .pageheader > li.close .br::after {
+    transform: rotate(50deg);
+}
+
+/* pageManu  manu_left */
+#header.on > .page_manu  > .pageManu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+#header.on > .page_manu  > .pageManu .manu_left > li {
+    display: flex;
+    position: relative;
+    padding: 20px 30px;
+    width: 780px;
+}
+#header.on > .page_manu  > .pageManu .manu_left > li > a {
+    display: block;
+    font-family: 'Instrument Sans';
+    font-size: 70px;
+    font-weight: bold;
+    color: #fff;
+}
+/* 서브 메뉴 기본 상태 */
+#header.on > .page_manu > .pageManu .manu_left > li > .sub {
+    position: absolute;
+    top: 15px;
+    left: 450px;
+    width: 300px;
+    display: block;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 20;
+}
+
+/* 부모 메뉴에 마우스를 올렸을 때 */
+#header.on > .page_manu > .pageManu .manu_left > li:hover > .sub {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+#header.on > .page_manu  > .pageManu .manu_left > li:nth-of-type(2) > .sub {
+    top: -120px;
+}
+#header.on > .page_manu  > .pageManu .manu_left > li:nth-of-type(3) > .sub {
+    top: -270px;
+}
+#header.on > .page_manu  > .pageManu .manu_left > li:nth-of-type(4) > .sub {
+    top: -420px;
+}
+#header.on > .page_manu  > .pageManu .manu_left > li:nth-of-type(5) > .sub {
+    top: -570px;
+}
+#header.on > .page_manu  > .pageManu .manu_left > li > .sub > li > a {
+    display: block;
+    padding: 20px 0;
+    font-family: 'Noto Sans KR';
+    font-size: 40px;
+    font-weight: bold;
+    color: #ffffffa7;
+}
+#header.on > .page_manu  > .pageManu .manu_left > li > .sub > li > a:hover {
+    color: #fff;
+}
+
+/* #header.on > .page_manu  > .pageManu .manu_right */
+#header.on > .page_manu  > .pageManu .manu_right {
+    padding: 0 40px;
+}
+#header.on > .page_manu  > .pageManu .manu_right > .searchs {
+    position: relative;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    width: 180px;
+    height: 35px;
+    border-bottom: 2px solid #fff;
+    margin-bottom: 10px;
+}
+
+#header.on > .page_manu  > .pageManu .manu_right > .searchs label {
+    flex: 1;
+}
+
+#header.on > .page_manu  > .pageManu .manu_right > .searchs input {
+    pointer-events: auto;
+    user-select: auto;
+    cursor: text;
+    width: 100%;
+    height: 35px;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 12px;
+    font-family: 'Instrument Sans';
+}
+
+#header.on > .page_manu  > .pageManu .manu_right > .searchs input::placeholder {
+    color: #fff;
+    letter-spacing: 1px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+#header.on > .page_manu  > .pageManu .manu_right > .searchs .searchs_btn {
+    width: 20px;
+    height: 20px;
+    margin-bottom: 5px;
+    border: none;
+    background: url(../icon/imgi_33_ic_search\ 1.png) no-repeat center;
+    background-size: contain;
+    cursor: pointer;
+}
+
+#header.on > .page_manu  > .pageManu .manu_right > .searchs .search_clear {
+    display: none;
+    border: none;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 0 8px;
+}
+
+/* 브라우저 기본 X 제거 */
+#header.on .searchs input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+}
+
+/* manuRight */
+#header.on > .page_manu  > .pageManu .manu_right > .manuRight {
+    border-bottom: 1px solid #fff;
+    margin-bottom: 20px;
+}
+#header.on > .page_manu  > .pageManu .manu_right > .manuRight > li > a {
+    display: block;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 600;
+    padding: 10px 0;
+}
+
+#header.on > .page_manu  > .pageManu .manu_right > span {color: #fff; display: block; margin-bottom: 20px; font-weight: 600;}
+
+#header.on > .page_manu  > .pageManu .manu_right > .language {
+    display: flex;
+    align-items: center;
+    width: 90px;
+    height: 30px;
+    border: 1px solid #fff;
+    background-color: transparent;
+    padding: 5px;
+    cursor: pointer;
+    margin-bottom: 30px;
+}
+#header.on > .page_manu  > .pageManu .manu_right > .language span {
+    display: block;
+    font-size: 16px;
+    color: #fff;
+    font-weight: 600;
+    margin-right: 10px;
+}
+#header.on > .page_manu  > .pageManu .manu_right > .language em {
+    display: block;
+}
+
+#header.on > .page_manu  > .pageManu .manu_right > .sns {
+    display: flex;
+    justify-content: space-between;
+}
+#header.on > .page_manu  > .pageManu .manu_right > .sns > li > a {
+    display: block;
+    width: 30px;
+    height: 30px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+}
+
+/* banner */
+#banner {
+    width: 100%;
+    height: 100vh;
+    background-image: linear-gradient(
+        90deg,
+        var(--bg-color),
+        var(--surface-color)
+    );
+    transition: background 0.4s ease;
+    position: relative;
+}
+#banner > .bar {
+    width: 100%;
+    height: 30px;
+    background-color: var(--surface-color);
+    transition: background-color 0.4s ease;
+    position: absolute;
+    bottom: 0; left: 0;
+}
+
+/* .banner */
+.banner .top_tit {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 120px;
+    font-size: 20px;
+    font-weight: 500;
+    font-family: 'Instrument Sans';
+}
+.banner .minBanner > a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 100px;
+}
+.banner .minBanner > a > .left_tit {
+    text-align: center;
+}
+.banner .minBanner > a > .left_tit > .bar_tit > em {
+    display: inline-block;
+    width: 150px;
+    border-bottom: 2px solid #2B2623;
+}
+.banner .minBanner > a > .left_tit > .bar_tit > span {
+    font-size: 50px;
+    letter-spacing: 10px;
+}
+.banner .minBanner > a > .left_tit > .minTit > span:nth-of-type(2) {
+    margin-top: -90px;
+}
+.banner .minBanner > a > .left_tit > .day_tit {
+    font-family: 'Instrument Sans';
+    font-size: 20px;
+}
+.banner .minBanner > a > .left_tit span {
+    display: block;
+    font-family: 'Instrument Serif';
+    font-size: 150px;
+}
+
+
+.banner .minBanner > a > .right_img {
+    width: 440px;
+    height: 590px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.banner .minBanner > a > .right_img > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* LookBook1 */
+#LookBook1 {margin: 200px 0;}
+
+.LookBook1 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.LookBook1 .lookImg {
+    display: flex;
+    justify-content: space-between;
+}
+
+.LookBook1 .lookImg > img {
+    width: 340px;
+    height: 450px;
+    margin-right: 20px;
+}
+
+.LookBook1 .looktit {
+    width: 496px;
+}
+
+.LookBook1 .looktit .lookmintit {
+    font-size: 60px;
+    font-weight: 500;
+    font-family: 'Instrument Serif';
+    margin-bottom: 80px;
+}
+
+.LookBook1 .looktit .looksubtit p.subtit {
+    font-size: 16px;
+    font-family: 'Pretendard';
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.LookBook1 .looktit .looksubtit > a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 0;
+    border-top: 1px solid var(--line-color);
+}
+.LookBook1 .looktit .looksubtit > a span {
+    font-size: 18px;
+    font-family: 'Instrument Sans';
+}
+
+.LookBook1 .looktit .looksubtit > a:hover span{
+    font-weight: 500;
+}
+
+/* art */
+.art {
+    width: 1185px;
+    height: 618px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.art > .artImg {
+    width: 690px;
+    height: 618px;
+}
+
+
+.art > .artImg > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: 0.2s;
+}
+
+.art > .artImg:hover > img {
+    width: 110%;
+    object-fit: cover;
+    object-position: center center;
+}
+
+.art > .artbg {
+    width: 495px;
+    height: 618px;
+    padding: 88px;
+    background-image: linear-gradient(
+        150deg,
+        var(--accent-color),
+        var(--surface-color),
+        var(--rose-color)
+    );
+    transition: background 0.4s ease;
+    position: relative;
+}
+
+.art > .artbg > .artLogo {
+    position: absolute;
+    top: 150px; left: 0;
+}
+.art > .artbg > .artLogo > img {
+    width: 173px;
+    height: 50px;
+    transform: rotate(90deg);
+    object-fit: cover;
+}
+
+.art > .artbg > .arttit {
+    font-family: 'Noto Sans KR';
+    font-size: 14px;
+    line-height: 25px;
+    color: #fff;
+    margin-top: 310px;
+}
+.art > .artbg > .arttit > .bar {
+    display: block;
+    border-top: 1px solid #fff;
+    margin-bottom: 30px;
+}
+
+.art > .artbg > .arttit > span {
+    display: block;
+    margin-top: 10px;
+    font-size: 10px;
+    font-family: 'Instrument Sans';
+}
+
+/* cardConts */
+.cardConts {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.cardConts > div {
+    position: relative;
+    width: 301px;
+    height: 421px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+.cardConts > div > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.cardConts > div .cardTit {
+    font-size: 50px;
+    font-family: 'Instrument Serif';
+    text-align: center;
+}
+.cardConts > div .cardTit > span {display: block; margin-bottom: 10px; letter-spacing: 5px;}
+.cardConts > .card1 {
+    background-image: linear-gradient(
+        var(--bg-color),
+        var(--accent-color)
+    );
+    border: 1px solid var(--accent-color);
+}
+.cardConts > .card1 > .cardTit {
+    position: absolute;
+    top: 30%;
+    left: 10%;
+    transform: translate(-10%) rotate(-90deg);
+}
+.cardConts > .card4 {
+    background-image: linear-gradient(
+        var(--surface-color),
+        var(--accent-color),
+        var(--rose-color)
+    );
+    color: #fff;
+}
+.cardConts > .card4 > .cardTit {
+    position: absolute;
+    top: 43%; right: 20%;
+    transform: rotate(90deg);
+    letter-spacing: 5px;
+}
+
+/* jewelry */
+.jewelry {
+    position: relative;
+    width: 1250px;
+    height: 1280px;
+}
+.jewelry .jewelryStyle .jewelryimg {
+    width: 840px;
+    height: 702px;
+    background: url(../img/Jewelry01.png) no-repeat center / cover;
+}
+
+.jewelry .personal {
+    position: absolute;
+    bottom: 0; right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 830px;
+}
+.jewelry .personal .personalimg {
+    width: 526px;
+    height: 719px;
+    background: url(../img/Jewelry02.png) no-repeat center / cover;
+}
+.jewelry .personal .personaltit {
+    font-size: 45px;
+    font-family: 'Instrument Sans';
+    transform: rotate(90deg);
+}
+.jewelry .personal .personaltit span {
+    display: block;
+}
+
+/* fashion */
+#fashion {
+    margin: 260px 0;
+}
+.fashion {
+    border-top: 1px solid var(--border-color);
+}
+.fashion h2 {
+    font-size: 40px;
+    font-family: 'Instrument Serif'; 
+    margin: 80px 0;
+}
+.fashion .fashion_cards {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.fashion .fashion_cards div {
+    position: relative;
+    width: 400px;
+    height: 460px;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+}
+.fashion .fashion_cards div img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+.fashion .fashion_cards div:nth-of-type(2) img {
+    object-position: top;
+}
+
+.fashion .fashion_cards div .span {
+    width: 400px;
+    height: 460px;
+    background-color: #6e645e48;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    bottom: 0; left: 0;
+    color: var(--bg-color);
+    padding: 20px;
+    transition: 0.5s;
+    opacity: 0;
+}
+.fashion .fashion_cards div:nth-of-type(2) .span {
+    background-color: #6e645ed0;
+}
+.fashion .fashion_cards div:hover .span {
+    opacity: 1;
+}
+.fashion .fashion_cards div .span h6 {
+    font-size: 30px;
+    width: 100%;
+    text-align: center;
+    font-family: 'Instrument Serif';
+    letter-spacing: 5px;
+    color: #fff;
+}
+.fashion .fashion_cards div .span span,
+.fashion .fashion_cards div .span em {
+    display: block;
+    font-family: 'Noto Sans KR';
+    font-size: 16px;
+}
+/* style */
+.style {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.style .style_titcard {
+    position: relative;
+    width: 400px;
+    height: 555px;
+    background:
+        radial-gradient(
+            ellipse at 30% 35%,
+            var(--rose-color) 0%,
+            transparent 55%
+        ),
+        linear-gradient(
+            155deg,
+            var(--surface-color) 100%
+        );
+
+    transition: background 0.5s ease;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.style .style_titcard > .tit {
+    position: absolute;
+    top: 40%; left: 50%;
+    transform: translate(-50%);
+    width: 100%;
+    height: 100%;
+    text-align: center;
+}
+.style .style_titcard > .tit > em {
+    display: inline-block;
+    width: 50px;
+    height: 1px;
+    background-color: #fff;
+    margin-top: 10px;
+}
+.style .style_titcard .tit .topTit span {
+    display: block;
+    font-size: 18px;
+    font-weight: 600;
+    font-family: 'Instrument Sans';
+    color: #fff;
+}
+.style .style_titcard .tit .bottomTit {
+    font-size: 23px;
+    font-family: 'Instrument Serif';
+    color: #fff;
+    margin-top: 10px;
+}
+
+.style .style_imgcard {
+    width: 831px;
+    height: 555px;
+    display: flex;
+    align-items: center;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.style .style_imgcard .style_cardLeft {
+    width: 346px;
+    height: 555px;
+    background-color: var(--accent-color);
+    color: var(--text-color);
+    font-family: 'Instrument Serif';
+}
+.style .style_imgcard .style_cardLeft .leftpositiontit {
+    font-size: 30px;
+    height: 360px;
+    position: relative;
+}
+.style .style_imgcard .style_cardLeft .leftpositiontit span {
+    display: block;
+    transform: rotate(90deg);
+    position: absolute;
+    top: 130px; left: -60px;
+}
+.style .style_imgcard .style_cardLeft .lefttit {
+    font-size: 16px;
+    width: 284px;
+    height: 90px;
+    margin: 0 auto;
+}
+.style .style_imgcard .style_cardLeft > .lefttit a {
+    display: block;
+    width: 100%;
+    text-align: end;
+    margin-top: 20px;
+    font-size: 12px;
+    font-family: 'Instrument Sans';
+}
+.style .style_imgcard .style_cardLeft > .lefttit a:hover {
+    font-weight: 600;
+}
+
+
+.style .style_imgcard .style_cardRieght {
+    width: 485px;
+    height: 555px;
+}
+.style .style_imgcard .style_cardRieght img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    transition: 0.5s;
+}
+.style .style_imgcard .style_cardRieght:hover img {
+    width: 120%;
+}
+
+/* footer */
+#footer {
+    width: 100%;
+    background-color: var(--surface-color);
+    border-top: 1px solid var(--line-color);
+    transition: background-color 0.4s ease;
+    margin-top: 100px;
+}
+
+.footer .f_top {
+    margin-top: 20px;
+    padding-bottom: 30px;
+}
+.footer .f_top .f_logo {
+    width: 100%;
+}
+.footer .f_top .f_logo img {
+    width: 174px;
+    height: 50px;
+    object-fit: cover;
+}
+.footer .f_top .f_tit {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    color: var(--text-color);
+    font-size: 12px;
+    font-family: 'Instrument Sans';
+}
+.footer .f_top .f_tit ul.f_nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 25%;
+}
+
+.footer .f_bottom {
+    padding: 40px 0 30px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-color);
+    font-family: 'Instrument Sans';
+}
+.footer .f_bottom .color {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 16%;
+}
+.footer .f_bottom .color span {font-family: 'Noto Sans KR';}
+.footer .f_bottom .color ul {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 65%;
+}
+.footer .f_bottom .color ul li {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    margin-right: 8px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    border: 1px solid #B89D8A;
+}
+
+.footer .f_bottom .color ul li:hover {
+    transform: scale(1.2);
+}
+
+.footer .f_bottom .color ul li.active {
+    outline: 1px solid #6E645E;
+    outline-offset: 3px;
+}
+.footer .f_bottom .color ul li.soft {
+    background-color: #F4EFE7;
+}
+.footer .f_bottom .color ul li.champagne {
+    background-color: #D8C7B5;
+}
+.footer .f_bottom .color ul li.mocha {
+    background-color: #B89D8A;
+}
+.footer .f_bottom .color ul li.dustyrose {
+    background-color: #E8D8D4;
+}
+.footer .f_bottom .color ul li.mutedmauva {
+    background-color: #B99B9C;
+}
+.footer .f_bottom .color ul li.olivegray {
+    background-color: #A7B1A2;
+}

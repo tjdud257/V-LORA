@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VÉLORA</title>
+    <!-- css -->
+    <link rel="stylesheet" href="./css/popup.css">
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/style.css">
+
+    <!-- 파비콘 -->
+    <link rel="icon" href="./icon/icon_logo.png">
+</head>
+
+<body>
+    <div class="velora-popup" id="veloraPopup" aria-hidden="true">
+    <section class="velora-popup__dialog" role="dialog" aria-modal="true"
+        aria-labelledby="veloraPopupTitle" aria-describedby="veloraPopupCopy">
+
+        <div class="velora-popup__visual">
+            <img src="./img/fashion01.png" alt="부드러운 자연광 아래의 뷰티 에디토리얼 화보">
+        </div>
+
+        <div class="velora-popup__content">
+            <button type="button" class="velora-popup__close"
+                data-popup-close aria-label="팝업 닫기">×</button>
+
+            <div class="velora-popup__eyebrow">
+                <span>VÉLORA · EDITION 2026</span>
+                <span>NO. 01</span>
+            </div>
+
+            <div class="velora-popup__main">
+                <p class="velora-popup__kicker">26 AUTUMN / WINTER</p>
+                <h2 class="velora-popup__title" id="veloraPopupTitle">
+                    A New Season <em>Begins</em>
+                </h2>
+                <span class="velora-popup__rule"></span>
+                <p class="velora-popup__copy" id="veloraPopupCopy">
+                    새로운 계절, 새로운 취향의 발견.
+                    <span>지금, VÉLORA와 함께하세요.</span>
+                </p>
+                <a class="velora-popup__link" href="./indexsub.html">
+                    EXPLORE THE EDITION <span>↗</span>
+                </a>
+            </div>
+
+            <div class="velora-popup__bottom">
+                <label class="velora-popup__today" for="popupToday">
+                    <input type="checkbox" id="popupToday">
+                    <span>오늘 하루 보지 않기</span>
+                </label>
+                <button type="button" class="velora-popup__dismiss" data-popup-close>
+                    CLOSE <span>×</span>
+                </button>
+            </div>
+        </div>
+    </section>
+</div>
+    <div id="wrap">
+        <header id="header">
+            <div class="header">
+                <h1 class="logo">
+                    <a href="./index.html">
+                        <img src="./img/logo_b.png" alt="logo">
+                    </a>
+                </h1>
+
+                <div class="nav">
+                    <div class="manu">
+                        <a href="./indexsub.html">FASHION</a>
+                        <a href="#">BEAUTY</a>
+                        <a href="#">CULTURE</a>
+                        <a href="#">LIFESTYLE</a>
+                        <a href="#">EDITORIAL</a>
+                    </div>
+                    <div class="hm">
+                        <div class="br"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="page_manu">
+                <span class="page_logo"></span>
+                <ul class="pageheader">
+                    <li class="logo"><a href="#">
+                            <img src="./img/logo_w.png" alt="pagelogo">
+                        </a></li>
+                    <li class="close"><a href="#">
+                            <div class="br"></div>
+                        </a></li>
+                </ul>
+
+                <div class="pageManu">
+                    <ul class="manu_left">
+                        <li>
+                            <a href="#">FASHION</a>
+                            <ul class="sub">
+                                <li><a href="#">패션 트렌드</a></li>
+                                <li><a href="#">스트릿 스타일</a></li>
+                                <li><a href="./indexsub.html">컬렉션</a></li>
+                                <li><a href="#">디자이너</a></li>
+                                <li><a href="#">스타일링</a></li>
+                                <li><a href="#">패션 화보</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#">BEAUTY</a>
+                            <ul class="sub">
+                                <li><a href="#">메이크업</a></li>
+                                <li><a href="#">스킨케어</a></li>
+                                <li><a href="#">헤어 스타일</a></li>
+                                <li><a href="#">향수</a></li>
+                                <li><a href="#">뷰티 트렌드</a></li>
+                                <li><a href="#">뷰티 화보</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#">CULTURE</a>
+                            <ul class="sub">
+                                <li><a href="#">아트 & 전시</a></li>
+                                <li><a href="#">음악</a></li>
+                                <li><a href="#">영화</a></li>
+                                <li><a href="#">인물 인터뷰</a></li>
+                                <li><a href="#">문화 소식</a></li>
+                                <li><a href="#">크리에이티브</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#">LIFESTYLE</a>
+                            <ul class="sub">
+                                <li><a href="#">공간 & 인테리어</a></li>
+                                <li><a href="#">여행</a></li>
+                                <li><a href="#">음식 & 다이닝</a></li>
+                                <li><a href="#">일상</a></li>
+                                <li><a href="#">디자인 오브제</a></li>
+                                <li><a href="#">라이프 트렌드</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#">EDITORIAL</a>
+                            <ul class="sub">
+                                <li><a href="#">커버 스토리</a></li>
+                                <li><a href="#">인터뷰</a></li>
+                                <li><a href="#">기획 기사</a></li>
+                                <li><a href="#">포토 에디토리얼</a></li>
+                                <li><a href="#">에세이</a></li>
+                                <li><a href="#">아카이브</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <div class="manu_right">
+                        <div class="searchs">
+                            <label for="search">
+                                <input type="search" id="search" placeholder="SEARCH">
+                            </label>
+                            <button type="button" class="search_clear">X</button>
+                            <button type="button" class="searchs_btn"></button>
+                        </div>
+                        <ul class="manuRight">
+                            <li><a href="#">정기구독</a></li>
+                            <li><a href="#">회사소개</a></li>
+                            <li><a href="#">광고/제휴</a></li>
+                            <li><a href="#">공지사항</a></li>
+                        </ul>
+                        <span>THE ART OF PERSONAL STYLE</span>
+                        <div class="language">
+                            <span>KOREA</span>
+                            <em><img src="./icon/arrw_wit.png" alt="language"></em>
+                        </div>
+                        <ul class="sns">
+                            <li>
+                                <a href="#">
+                                    <img src="./icon/imgi_4_ic_sns_insta 1.png" alt="인스타">
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <img src="./icon/imgi_5_ic_sns_facebook 1.png" alt="페이스북">
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <img src="./icon/imgi_6_ic_sns_x 1.png" alt="X">
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <img src="./icon/imgi_7_ic_sns_youtube 1.png" alt="유튜브">
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- header -->
+
+        <section id="banner">
+            <div class="inner">
+                <div class="banner">
+                    <div class="top_tit">
+                        <span>VÉLORA EDITION</span>
+                        <span>THE ART OF PERSONAL STYLE</span>
+                    </div>
+                    <div class="minBanner">
+                        <a href="#">
+                            <div class="left_tit">
+                                <div class="bar_tit">
+                                    <span>VÉLORA</span>
+                                    <span>EDITION</span>
+                                    <em></em>
+                                </div>
+                                <div class="minTit">
+                                    <span>The Art of</span>
+                                    <span>Personal Style</span>
+                                </div>
+                                <div class="day_tit">
+                                    26 AUTUMN / WINTER
+                                </div>
+                            </div>
+                            <div class="right_img">
+                                <img src="./img/banner_2.png" alt="이번달 룩북">
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="bar"></div>
+        </section>
+        <!-- banner -->
+
+        <section id="LookBook1">
+            <div class="inner">
+                <div class="LookBook1">
+                    <div class="lookImg">
+                        <img src="./img/Look1.png" alt="">
+                        <img src="./img/Look2.png" alt="">
+                    </div>
+                    <div class="looktit">
+                        <div class="lookmintit">Blush & Drape</div>
+                        <div class="looksubtit">
+                            <p class="subtit">
+                                VÉLORA는 섬세한 결이 만들어내는 온기를 기록합니다.
+                                은은한 블러시 톤, 유연하게 흐르는 패브릭, 그리고 일상에 스며드는 로맨티시즘
+                                윰직임마다 자연스럽게 피어나는 부드러운 스타일을 이야기 합니다.
+                            </p>
+                            <a href="#">
+                                <span>CURATED ARCHIVE 2026</span>
+                                <span> READ STORY →</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- LookBook1 -->
+
+        <section id="art">
+            <div class="inner">
+                <div class="art">
+                    <div class="artImg">
+                        <img src="./img/banner_1.png" alt="">
+                    </div>
+                    <div class="artbg">
+                        <div class="artLogo">
+                            <img src="./img/logo_w.png" alt="로고 화이트">
+                        </div>
+                        <div class="arttit">
+                            <em class="bar"></em>
+                            <p class="tit">
+                                개인 고유의 취향과 스타일을 한 편의 패션 매거진처럼 큐레이션하는 디지털 아카이브 VÉLORA. 따뜻한 크림 톤과 샴페인, 모카와 더스티 로즈의 감각적인 색채 위에 간결한 타이포그래피와 여백의 미학을 더해, 시간이 흘러도 변치 않는 스타일의 본질을 제안합니다.
+                            </p>
+                            <span>VÉLORA — THE ART OF PERSONAL STYLE </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- art -->
+
+        <section id="LookBook1" class="LookBook2">
+            <div class="inner">
+                <div class="LookBook1">
+                    <div class="looktit">
+                        <div class="lookmintit">The Art fo Dressing</div>
+                        <div class="looksubtit">
+                            <p class="subtit">
+                                VÉLORA는 옷과 스타일이 만들어내는 감각을 기록합니다.
+                                계저릐 컬러, 섬세한 실루엣, 그리고 일상 속에 스며드는 패션.
+                                유행을 넘어 자신만의 취향으로 환성되는 스타일을 이야기합니다.
+                            </p>
+                            <a href="#">
+                                <span>CURATED ARCHIVE 2026</span>
+                                <span> READ STORY →</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lookImg">
+                        <img src="./img/Look4.png" alt="">
+                        <img src="./img/Look3.png" alt="">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- LookBook1.LookBook2 -->
+
+        <section id="cardConts">
+            <div class="inner">
+                <div class="cardConts">
+                    <div class="card1">
+                        <div class="cardTit">
+                            <span>V É L O R A</span>
+                            <span>E D I T I O N</span>
+                        </div>
+                    </div>
+                    <div class="card2 img">
+                        <img src="./img/Jewelry.webp" alt="주얼리 착용샷">
+                    </div>
+                    <div class="card3 img">
+                        <img src="./img/card2.png" alt="진주 목걸이">
+                    </div>
+                    <div class="card4">
+                        <div class="cardTit">
+                            S T Y L E
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- cardConts -->
+
+        <section id="LookBook1" class="LookBook3">
+            <div class="inner">
+                <div class="LookBook1">
+                    <div class="lookImg">
+                        <img src="./img/Look5.png" alt="">
+                        <img src="./img/Loo6.png" alt="">
+                    </div>
+                    <div class="looktit">
+                        <div class="lookmintit">Stillness in Cream</div>
+                        <div class="looksubtit">
+                            <p class="subtit">
+                                VÉLORA는 고요한 여백 속에서 빛나는 실루엣을 기록합니다.
+                                부드러운 크림빛 텍스처, 절제된 테일러링, 그리고 단정하게 정돈된 무드.
+                                덜어낼수록 깊어지는 우아함으로 본연의 취향을 완성합니다.
+                            </p>
+                            <a href="#">
+                                <span>CURATED ARCHIVE 2026</span>
+                                <span> READ STORY →</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- LookBook1.LookBook3 -->
+
+        <section id="jewelry">
+            <div class="inner">
+                <div class="jewelry">
+                    <div class="jewelryStyle">
+                        <div class="jewelryimg">
+                        </div>
+                    </div>
+                    <div class="personal">
+                        <div class="personalimg"></div>
+                        <div class="personaltit">
+                            <span>V É L O R A</span> E D I T I O N
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- jewelry -->
+
+        <section id="fashion">
+            <div class="inner">
+                <div class="fashion">
+                    <h2>Fashion & Beauty Archive</h2>
+                    <div class="fashion_cards">
+                        <div class="card1">
+                            <img src="./img/fashion01.png" alt="">
+                            <div class="span">
+                                <em>변하지 않는 아름다움</em>
+                                <h6>TIMELESS BEAUTY</h6>
+                                <span>자연스러운 피부 표현과 섬세한 주얼리, 부드러운 빛이 어우러진 뷰티 에디토리얼</span>
+                            </div>
+                        </div>
+                        <div class="card2">
+                            <img src="./img/gena-image-01a207de.png" alt="">
+                            <div class="span">
+                                <em>벨로라만의 시선으로 완성한 스타일</em>
+                                <h6>THE VÉLORA EDITION</h6>
+                                <span>브랜드의 감성과 시즌별 패션 트렌드를 담은 시그니처 매거진 커버</span>
+                            </div>
+                        </div>
+                        <div class="card3">
+                            <img src="./img/fashion02.png" alt="">
+                            <div class="span">
+                                <em>우아함을 표현하는 방식</em>
+                                <h6>ART OF ELEGANCE</h6>
+                                <span>클래식한 실루엣과 주얼리, 자신만의 분위기를 완성하는 패션 스타일</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="style">
+            <div class="inner">
+                <div class="style">
+                    <div class="style_titcard">
+                        <div class="tit">
+                            <p class="topTit">
+                                <span>V É L O R A</span>
+                                <span>E D I T I O N</span>
+                            </p>
+                            <em class="bar"></em>
+                            <div class="bottomTit">Olive Gray & Natural Light </div>
+                        </div>
+                    </div>
+                    <div class="style_imgcard">
+                        <div class="style_cardLeft">
+                            <div class="leftpositiontit">
+                                <span>The Art of Personal Style</span>
+                            </div>
+                            <div class="lefttit">
+                                <p>“VÉLORA의 큐레이션은 단순한 트렌드를 넘어, 가장 나다운 스타일의 이상적인 순간을 꿈꾸게 합니다.”</p>
+                                <a href="#">FEATURE ESSAY →</a>
+                            </div>
+                        </div>
+                        <div class="style_cardRieght">
+                            <img src="./img/style.png" alt="스타일의 이상적인 순간">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- style -->
+
+        <footer id="footer">
+            <div class="inner">
+                <div class="footer">
+                    <div class="f_top">
+                        <div class="f_logo">
+                            <img src="./img/logo_b.png" alt="푸터로고">
+                        </div>
+                        <div class="f_tit">
+                            <p class="tit">
+                                THE ART OF PERSONAL STYLE — DIGITAL FASHION MAGAZINE
+                            </p>
+                            <ul class="f_nav">
+                                <li><a href="#">COVER</a></li>
+                                <li><a href="#">FASHION</a></li>
+                                <li><a href="#">ABOUT</a></li>
+                                <li><a href="#">BEAUTY</a></li>
+                                <li><a href="#">ARCHIVE</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="f_bottom">
+                        <div class="color">
+                            <span>PALETTE :</span>
+                            <ul>
+                                <li class="soft" data-theme="soft" title="Soft"></li>
+                                <li class="champagne" data-theme="champagne" title="Champagne"></li>
+                                <li class="mocha" data-theme="mocha" title="Mocha"></li>
+                                <li class="dustyrose" data-theme="dustyrose" title="Dusty Rose"></li>
+                                <li class="mutedmauva" data-theme="mutedmauva" title="Muted Mauve"></li>
+                                <li class="olivegray" data-theme="olivegray" title="Olive Gray"></li>
+                            </ul>
+                        </div>
+                        <div class="capy">
+                            © 2026 VÉLORA EDITORIAL ARCHIVE. ALL RIGHTS RESERVED.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- footer -->
+
+        
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <script src="./js/popup.js"></script>
+    <script src="./js/jquery.js"></script>
+</body>
+
+</html>

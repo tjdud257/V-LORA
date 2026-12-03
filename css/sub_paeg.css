@@ -1,0 +1,111 @@
+@charset "utf-8";
+
+
+/* 잡지 전체 영역 */
+#jabji {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#flipbook {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* 개별 페이지 */
+#flipbook div {
+    box-shadow:
+        0 2px 5px rgba(87, 72, 60, 0.08),
+        0 5px 15px rgba(87, 72, 60, 0.10);
+}
+
+/* 화살표 공통 */
+.book_prev,
+.book_next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 70px;
+    height: 70px;
+    border: 1px solid #c7b5a5;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+/* 좌우 위치 */
+.book_prev {
+    left: 3%;
+}
+
+.book_next {
+    right: 3%;
+}
+
+/* 화살표 모양 */
+.book_prev span,
+.book_next span {
+    width: 12px;
+    height: 12px;
+    border-top: 1.5px solid #b5a08e;
+    border-right: 1.5px solid #b5a08e;
+    display: block;
+}
+
+/* 왼쪽 화살표 */
+.book_prev span {
+    transform: rotate(-135deg);
+    margin-left: 5px;
+}
+
+/* 오른쪽 화살표 */
+.book_next span {
+    transform: rotate(45deg);
+    margin-right: 5px;
+}
+
+/* 마우스 올렸을 때 */
+.book_prev:hover,
+.book_next:hover {
+    background: #c5a994;
+    border-color: #c5a994;
+}
+
+.book_prev:hover span,
+.book_next:hover span {
+    border-color: #fff;
+}
+/* 페이지 번호 */
+.page_number {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Instrument Serif', serif;
+    font-size: 18px;
+    color: #8d7967;
+    letter-spacing: 2px;
+}
+
+/* 가운데 선 */
+.page_line {
+    width: 20px;
+    height: 1px;
+    background: #c7b5a5;
+}
+
+/* 현재 페이지 */
+.current_page {
+    color: #57483c;
+    font-weight: bold;
+}
